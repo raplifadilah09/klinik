@@ -7,14 +7,12 @@ const getAllDoctors = asyncHandler(async (req, res) => {
   return ok(res, doctors);
 });
 
-// GET /api/doctors/:id
 const getDoctorById = asyncHandler(async (req, res) => {
   const doctor = await Doctor.findByPk(req.params.id);
   if (!doctor) return notFound(res, 'Dokter tidak ditemukan.');
   return ok(res, doctor);
 });
 
-// POST /api/doctors
 const createDoctor = asyncHandler(async (req, res) => {
   const { name, specialty, phone } = req.body;
   if (!name || !specialty) return fail(res, 'Nama dan spesialisasi wajib diisi.');
@@ -22,7 +20,6 @@ const createDoctor = asyncHandler(async (req, res) => {
   return ok(res, doctor, 'Data dokter berhasil dibuat.', 201);
 });
 
-// PUT /api/doctors/:id
 const updateDoctor = asyncHandler(async (req, res) => {
   const doctor = await Doctor.findByPk(req.params.id);
   if (!doctor) return notFound(res, 'Dokter tidak ditemukan.');
@@ -38,7 +35,6 @@ const updateDoctor = asyncHandler(async (req, res) => {
   return ok(res, doctor, 'Data dokter berhasil diperbarui.');
 });
 
-// DELETE /api/doctors/:id
 const deleteDoctor = asyncHandler(async (req, res) => {
   const doctor = await Doctor.findByPk(req.params.id);
   if (!doctor) return notFound(res, 'Dokter tidak ditemukan.');

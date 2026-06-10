@@ -4,20 +4,17 @@ const { asyncHandler, deletePhoto, ok, fail, notFound } = require('../utils/help
 const USER_ATTRS = ['id', 'name', 'email', 'role'];
 const withUser   = [{ model: User, as: 'user', attributes: USER_ATTRS }];
 
-// GET /api/patients
 const getAllPatients = asyncHandler(async (_req, res) => {
   const patients = await Patient.findAll({ include: withUser, order: [['createdAt', 'DESC']] });
   return ok(res, patients);
 });
 
-// GET /api/patients/me
 const getMyProfile = asyncHandler(async (req, res) => {
   const patient = await Patient.findOne({ where: { user_id: req.user.id }, include: withUser });
   if (!patient) return notFound(res, 'Data pasien tidak ditemukan.');
   return ok(res, patient);
 });
 
-// PUT /api/patients/me
 const updateMyProfile = asyncHandler(async (req, res) => {
   const patient = await Patient.findOne({ where: { user_id: req.user.id } });
   if (!patient) return notFound(res, 'Data pasien tidak ditemukan.');
@@ -34,7 +31,6 @@ const updateMyProfile = asyncHandler(async (req, res) => {
   return ok(res, updated, 'Profil berhasil diperbarui.');
 });
 
-// PUT /api/patients/me/password
 const changeMyPassword = asyncHandler(async (req, res) => {
   const { oldPassword, newPassword } = req.body;
   if (!oldPassword || !newPassword)  return fail(res, 'Password lama dan baru wajib diisi.');
@@ -48,7 +44,6 @@ const changeMyPassword = asyncHandler(async (req, res) => {
   return ok(res, null, 'Password berhasil diubah.');
 });
 
-// POST /api/patients/me/photo
 const uploadMyPhoto = asyncHandler(async (req, res) => {
   const patient = await Patient.findOne({ where: { user_id: req.user.id } });
   if (!patient)   return notFound(res, 'Data pasien tidak ditemukan.');
@@ -60,7 +55,6 @@ const uploadMyPhoto = asyncHandler(async (req, res) => {
   return ok(res, { photo: patient.photo }, 'Foto profil berhasil diupload.');
 });
 
-// POST /api/patients (admin)
 const createPatient = asyncHandler(async (req, res) => {
   const { user_id, dob, address, phone } = req.body;
   if (!user_id) return fail(res, 'user_id wajib diisi.');
@@ -73,7 +67,6 @@ const createPatient = asyncHandler(async (req, res) => {
   return ok(res, patient, 'Data pasien berhasil dibuat.', 201);
 });
 
-// PUT /api/patients/:id (admin)
 const updatePatient = asyncHandler(async (req, res) => {
   const patient = await Patient.findByPk(req.params.id);
   if (!patient) return notFound(res, 'Pasien tidak ditemukan.');
@@ -88,7 +81,6 @@ const updatePatient = asyncHandler(async (req, res) => {
   return ok(res, patient, 'Data pasien berhasil diperbarui.');
 });
 
-// DELETE /api/patients/:id (admin)
 const deletePatient = asyncHandler(async (req, res) => {
   const patient = await Patient.findByPk(req.params.id);
   if (!patient) return notFound(res, 'Pasien tidak ditemukan.');

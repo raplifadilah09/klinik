@@ -18,7 +18,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// POST buat testimoni (butuh login)
 router.post('/', authenticate, upload.single('photo'), async (req, res) => {
   try {
     const { rating, comment } = req.body;
@@ -36,7 +35,6 @@ router.post('/', authenticate, upload.single('photo'), async (req, res) => {
   }
 });
 
-// DELETE testimoni milik sendiri
 router.delete('/:id', authenticate, async (req, res) => {
   try {
     const t = await Testimoni.findByPk(req.params.id);

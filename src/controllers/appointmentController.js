@@ -14,13 +14,11 @@ const MY_INCLUDE = [
 
 const VALID_STATUSES = ['pending', 'confirmed', 'completed', 'cancelled'];
 
-// GET /api/appointments
 const getAllAppointments = asyncHandler(async (_req, res) => {
   const appointments = await Appointment.findAll({ include: APPT_INCLUDE, order: [['date', 'DESC']] });
   return ok(res, appointments);
 });
 
-// GET /api/appointments/me  (pasien sendiri)
 const getMyAppointments = asyncHandler(async (req, res) => {
   const patient = await Patient.findOne({ where: { user_id: req.user.id } });
   if (!patient) return notFound(res, 'Data pasien tidak ditemukan.');
@@ -32,14 +30,12 @@ const getMyAppointments = asyncHandler(async (req, res) => {
   return ok(res, appointments);
 });
 
-// GET /api/appointments/:id
 const getAppointmentById = asyncHandler(async (req, res) => {
   const appt = await Appointment.findByPk(req.params.id, { include: APPT_INCLUDE });
   if (!appt) return notFound(res, 'Janji temu tidak ditemukan.');
   return ok(res, appt);
 });
 
-// POST /api/appointments
 const createAppointment = asyncHandler(async (req, res) => {
   const { patient_id, doctor_id, date, notes } = req.body;
   if (!patient_id || !doctor_id || !date)
@@ -68,7 +64,6 @@ const createAppointment = asyncHandler(async (req, res) => {
   }
 });
 
-// PUT /api/appointments/:id/status
 const updateAppointmentStatus = asyncHandler(async (req, res) => {
   const { status, diagnosis, treatment } = req.body;
   if (!status || !VALID_STATUSES.includes(status))
@@ -97,7 +92,6 @@ const updateAppointmentStatus = asyncHandler(async (req, res) => {
   }
 });
 
-// DELETE /api/appointments/:id
 const deleteAppointment = asyncHandler(async (req, res) => {
   const t = await sequelize.transaction();
   try {

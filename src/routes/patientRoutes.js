@@ -8,7 +8,6 @@ const {
 const { authenticate, authorize } = require('../middleware/auth');
 const upload = require('../middleware/upload');
 
-// ── Pasien (token sendiri) ──────────────────────────────────
 router.get ('/me',          authenticate,                         getMyProfile);
 router.put ('/me',          authenticate,                         updateMyProfile);
 router.put ('/me/password', authenticate,                         changeMyPassword);

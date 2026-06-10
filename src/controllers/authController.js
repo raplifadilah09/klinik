@@ -7,7 +7,6 @@ const genToken = (id) =>
 
 const userPayload = (u) => ({ id: u.id, name: u.name, email: u.email, role: u.role });
 
-// POST /api/auth/register
 const register = asyncHandler(async (req, res) => {
   const { name, email, password, role } = req.body;
   if (!name || !email || !password) return fail(res, 'Nama, email, dan password wajib diisi.');
@@ -19,7 +18,6 @@ const register = asyncHandler(async (req, res) => {
   return ok(res, { token: genToken(user.id), user: userPayload(user) }, 'Registrasi berhasil.', 201);
 });
 
-// POST /api/auth/login
 const login = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
   if (!email || !password) return fail(res, 'Email dan password wajib diisi.');
@@ -31,7 +29,6 @@ const login = asyncHandler(async (req, res) => {
   return ok(res, { token: genToken(user.id), user: userPayload(user) }, 'Login berhasil.');
 });
 
-// GET /api/auth/me
 const getMe = (req, res) => ok(res, req.user);
 
 module.exports = { register, login, getMe };

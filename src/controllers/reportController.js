@@ -65,7 +65,6 @@ const exportAppointmentsXlsx = async (req, res) => {
         treatment: appt.medicalRecord?.treatment || '-',
       });
 
-      // Warna baris bergantian
       if (index % 2 === 0) {
         row.fill = {
           type: 'pattern',
@@ -75,7 +74,6 @@ const exportAppointmentsXlsx = async (req, res) => {
       }
     });
 
-    // Border semua sel
     worksheet.eachRow((row) => {
       row.eachCell((cell) => {
         cell.border = {
@@ -98,7 +96,6 @@ const exportAppointmentsXlsx = async (req, res) => {
   }
 };
 
-// GET /api/charts/appointments-per-doctor
 const getAppointmentsPerDoctor = async (req, res) => {
   try {
     const results = await sequelize.query(
@@ -124,7 +121,6 @@ const getAppointmentsPerDoctor = async (req, res) => {
   }
 };
 
-// GET /api/charts/monthly-appointments
 const getMonthlyAppointments = async (req, res) => {
   try {
     const results = await sequelize.query(

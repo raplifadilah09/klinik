@@ -1,7 +1,6 @@
 const { MedicalRecord, Patient, Doctor, Appointment } = require('../models');
 const { asyncHandler, ok, notFound } = require('../utils/helpers');
 
-// GET /api/medical-records/me
 const getMyMedicalRecords = asyncHandler(async (req, res) => {
   const patient = await Patient.findOne({ where: { user_id: req.user.id } });
   if (!patient) return notFound(res, 'Data pasien tidak ditemukan.');

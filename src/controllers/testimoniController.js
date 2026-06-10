@@ -1,7 +1,6 @@
 const { Testimoni, User } = require('../models');
 const { asyncHandler, ok, fail, notFound } = require('../utils/helpers');
 
-// GET /api/testimonis
 const getAllTestimoni = asyncHandler(async (_req, res) => {
   const data = await Testimoni.findAll({
     include: [{ model: User, as: 'user', attributes: ['id', 'name'] }],
@@ -10,7 +9,6 @@ const getAllTestimoni = asyncHandler(async (_req, res) => {
   return ok(res, data);
 });
 
-// POST /api/testimonis
 const createTestimoni = asyncHandler(async (req, res) => {
   const { rating, comment } = req.body;
   if (!comment) return fail(res, 'Komentar wajib diisi.');
@@ -24,7 +22,6 @@ const createTestimoni = asyncHandler(async (req, res) => {
   return ok(res, t, 'Testimoni berhasil dikirim.', 201);
 });
 
-// DELETE /api/testimonis/:id
 const deleteTestimoni = asyncHandler(async (req, res) => {
   const t = await Testimoni.findByPk(req.params.id);
   if (!t) return notFound(res, 'Testimoni tidak ditemukan.');
